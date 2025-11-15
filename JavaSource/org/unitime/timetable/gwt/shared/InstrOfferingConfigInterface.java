@@ -39,7 +39,7 @@ public class InstrOfferingConfigInterface implements IsSerializable, Serializabl
 	private List<SubpartLine> iSubpartLines = new ArrayList<SubpartLine>();
 	private List<Reference> iDepartments;
 	private List<Reference> iInstructionalMethods;
-	private List<Reference> iDurationTypes;
+	private List<Reference> iDurationTypes = new ArrayList<Reference>();
 	private List<Reference> iInstructionalTypes;
 	private List<Reference> iConfigs;
 
