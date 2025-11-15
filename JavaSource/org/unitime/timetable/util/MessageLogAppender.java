@@ -91,14 +91,14 @@ public class MessageLogAppender extends AbstractAppender {
 		if (logger.indexOf('.') >= 0) logger = logger.substring(logger.lastIndexOf('.') + 1);
 		m.setLogger(logger.length() > 255 ? logger.substring(0, 255) : logger);
 		
-		m.setMessage(event.getMessage() == null ? null : event.getMessage().toString());
+		String message = (event.getMessage() == null ? null : event.getMessage().getFormattedMessage());
+		m.setMessage(message == null ? null : (message.length() > 20000 ? message.substring(0, 20000) : message));
 		
 		m.setTimeStamp(new Date(event.getTimeMillis()));
-		
-		if (event.getContextStack() != null && !event.getContextStack().isEmpty())
-			m.setNdc(event.getContextStack().toString());
-		else if (iHost != null)
-			m.setNdc("[host:" + iHost + "]");
+
+		String ndc = (event.getContextStack() != null && !event.getContextStack().isEmpty() ? event.getContextStack().toString() : iHost != null ? "[host:" + iHost + "]" : null);
+		m.setNdc(ndc == null ? null : ndc.length() > 2000 ? ndc.substring(0, 2000) : ndc);
+
 		String thread = event.getThreadName();
 		m.setThread(thread == null ? null : thread.length() > 100 ? thread.substring(0, 100) : thread);
 		
@@ -115,7 +115,7 @@ public class MessageLogAppender extends AbstractAppender {
 				t = t.getCause();
 			}
 			if (!ex.isEmpty())
-				m.setException(ex);
+				m.setException(ex.length() > 2000 ? ex.substring(0, 2000) : ex);
 		}
 		
 		getSaver().add(m);

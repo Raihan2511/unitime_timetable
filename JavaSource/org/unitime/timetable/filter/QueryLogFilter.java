@@ -179,7 +179,7 @@ public class QueryLogFilter implements Filter {
 					params += n + "=" + r.getParameter(n);
 				}
 				if (!params.isEmpty())
-					q.setQuery(params);
+					q.setQuery(params.length() > 20000 ? params.substring(0, 20000) : params);
 			}
 			if (exception != null) {
 				Throwable t = exception;
@@ -194,7 +194,7 @@ public class QueryLogFilter implements Filter {
 					t = t.getCause();
 				}
 				if (!ex.isEmpty())
-					q.setException(ex);
+					q.setException(ex.length() > 2000 ? ex.substring(0, 2000) : ex);
 			}
 			if (!iExclude.contains(q.getUri()) || q.getException() != null) {
 				if (iSaver != null) iSaver.add(q);
