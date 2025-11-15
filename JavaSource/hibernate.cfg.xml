@@ -27,7 +27,7 @@
 <session-factory> <!-- name="unitime:hibernate/SessionFactory" -->
 
 	<!-- MySQL Configuration -->
-	<property name="connection.driver_class">com.mysql.jdbc.Driver</property>
+	<property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
 	<property name="connection.url">jdbc:mysql://localhost:3306/timetable?useSSL=false&amp;useUnicode=true&amp;characterEncoding=utf-8&amp;allowPublicKeyRetrieval=true</property>
 	<property name="connection.username">timetable</property>
 	<property name="connection.password">unitime</property>
@@ -36,6 +36,18 @@
 	<property name="tmtbl.uniqueid.generator">org.hibernate.id.enhanced.TableGenerator</property>
 	<property name="hibernate.connection.useUnicode">true</property>
 	<property name="hibernate.connection.characterEncoding">utf8</property>
+
+	<!-- MySQL Configuration -->
+	<!-- <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+	<property name="connection.url">jdbc:mysql://localhost:3306/timetable?useSSL=false&amp;useUnicode=true&amp;characterEncoding=utf-8&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC</property>
+	<property name="connection.username">timetable</property>
+	<property name="connection.password">unitime</property>
+	<property name="connection.autocommit">true</property>
+	<property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+	<property name="tmtbl.uniqueid.generator">org.hibernate.id.enhanced.TableGenerator</property>
+	<property name="hibernate.connection.useUnicode">true</property>
+	<property name="hibernate.connection.characterEncoding">utf8</property> -->
+	<!-- End of MySQL Configuration -->
 	<!-- End of MySQL Configuration -->
 	
 	<!-- Oracle Configuration -->
@@ -91,6 +103,9 @@
 	
 	<property name="hibernate.allow_update_outside_transaction">true</property>
 	<property name="hibernate.transform_hbm_xml.enabled">false</property>
+
+	<!-- ADD THIS LINE -->
+	<property name="hibernate.hbm2ddl.auto">update</property>
 
 	<!-- Use Second Level Cache -->
 	<property name="hibernate.cache.use_second_level_cache">true</property>
