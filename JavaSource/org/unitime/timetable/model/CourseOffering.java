@@ -175,7 +175,9 @@ public class CourseOffering extends BaseCourseOffering implements Comparable {
 	    CourseOffering co = null; 
 	    InstructionalOfferingDAO idao = InstructionalOfferingDAO.getInstance();
 	    Session hibSession = idao.getSession();
+	    org.hibernate.Transaction tx = null;
 	    try {
+		tx = hibSession.beginTransaction();
             /*
 		    // Get Instr Offering Perm Id
 		    String permId = "";
@@ -220,16 +222,16 @@ public class CourseOffering extends BaseCourseOffering implements Comparable {
 		    io.addToCourseOfferings(co);
 		    cdao.getSession().persist(co);
 		    cdao.getSession().flush();
-		    cdao.getSession().refresh(co);
 		    cdao.getSession().refresh(subjArea);
         	String className = ApplicationProperty.ExternalActionInstructionalOfferingAdd.value();
         	if (className != null && className.trim().length() > 0){
 	        	ExternalInstructionalOfferingAddAction addAction = (ExternalInstructionalOfferingAddAction) (Class.forName(className).getDeclaredConstructor().newInstance());
 	       		addAction.performExternalInstructionalOfferingAddAction(io, hibSession);
         	}
-
+		tx.commit();
 	    }
 	    catch (Exception e) {
+		if (tx!=null) tx.rollback();
 	        //Database.closeConnObjs(stmt, rs);
 	        Debug.error(e);
 	        throw new Exception("Could not create new course offering: " + e.getMessage() );
